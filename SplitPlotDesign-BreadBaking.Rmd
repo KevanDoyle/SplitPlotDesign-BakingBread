@@ -1,0 +1,71 @@
+---
+title: "SplitPlotDesign-BreadBaking"
+author: "Kevan Doyle"
+date: "9/2/2018"
+output: pdf_document
+header-includes: 
+    \hypersetup{
+    	colorlinks=true,
+    	linkcolor=blue,
+    	filecolor=blue,
+    	urlcolor=blue
+    }
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r SetGlobalOptions, include=FALSE}
+# Code Chunk Options
+knitr::opts_chunk$set(fig.align='center')
+knitr::opts_chunk$set(out.height='0.85\\textwidth')
+knitr::opts_chunk$set(out.width='0.85\\textwidth')
+knitr::opts_chunk$set(eval=TRUE)
+knitr::opts_chunk$set(echo=FALSE)
+# The following will include chunk output in the output document
+# Note that a chunk that does not print() a plot will not ouput the plot.
+knitr::opts_chunk$set(include=TRUE)
+knitr::opts_chunk$set(tidy=TRUE)
+# The following will silence warnings 
+#   except in the knitr progress in the console.
+knitr::opts_chunk$set(warning=FALSE)
+ # The following will stop on errors
+knitr::opts_chunk$set(error=FALSE) 
+knitr::opts_chunk$set(strip.white = TRUE)
+knitr::opts_chunk$set(highlight = TRUE)
+
+# knitr Package Options
+knitr::opts_knit$set(progress=TRUE)
+```
+
+
+\section{knitr Notes}
+\begin{itemize}
+    \item Use header-includes: usepackage{} to include LaTeX packages.
+    \item Package hyperref is installed by default. If you enter usepackage{hyperref}, you'll get error "Option class for hyperref". Just use \hypersetup{}.
+\end{itemize}
+
+\section{Introduction}
+This file is part of an exploration of the concepts of Crossed-vs-Nested and Fixed-vs Random experimental designs.
+
+
+\subsection{Some preliminary terms}
+\begin{description}
+    \item [Experimental Unit]
+    \item [Design]
+    \item [Pseudoreplication] See \href{https://www.uvm.edu/~ngotelli/Bio%20264/Hurlbert.pdf}{Pseudoreplication and the Design of Ecological Field Experiments ...}, from which "Pseudoreplication is defined as the use of inferential statistics to test for treatment effects with data from experiments where either treatments are not replicated (though samples may  be) or replicates are not statistically independent. One of his examples is testing different fish foods given to fish in different tanks. To count the number of fish as the number of experimental units is pseudoreplication since the fish in a given tank are not statistically independent. The number of experimental units in this case is the number of tanks.
+
+\end{description}
+
+\section{Bread Baking Experiment}
+From \href{https://www.crcpress.com/Analysis-of-Messy-Data-Volume-1-Designed-Experiments-Second-Edition/Milliken-Johnson/p/book/9781584883340}{Analysis of Messy Data Vol 1, 2nd Ed.} by Milliken and Johnson.
+
+
+```{r LoadData}
+source('./BreadBaking-Code.R')
+```
+
+
+```{r PrintPlo1}
+print(p2)
+```
+
